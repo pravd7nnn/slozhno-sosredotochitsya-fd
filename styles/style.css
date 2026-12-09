@@ -1,5 +1,330 @@
-/* Основные стили проекта. Это стили для темы, которую вы верстаете первой. */
-
 .page {
-  /* сохраните в разметке и стилях класс page у тега body. Он удобен, чтобы составлять селекторы для разных цветовых тем. */
+  font-family: var(--font-family);
+  font-size: 18px;
+  line-height: 23.4px;
+  color: var(--text-color);
+  background-color: var(--bg-color);
+  background-image: var(--bg-image);
+  background-position: center;
+  background-size: cover;
+  background-attachment: fixed;
+}
+
+.decorated-zone {
+  position: relative;
+}
+
+.decorated-zone::before,
+.decorated-zone::after {
+  content: '';
+  position: absolute;
+  inline-size: 25px;
+  block-size: 25px;
+}
+
+.decorated-zone::before {
+  top: 20px;
+  right: 20px;
+  border-top: 1px solid var(--decor-color);
+  border-right: 1px solid var(--decor-color);
+}
+
+.decorated-zone::after {
+  bottom: 20px;
+  left: 20px;
+  border-bottom: 1px solid var(--decor-color);
+  border-left: 1px solid var(--decor-color);
+}
+
+.title-decor {
+  color: var(--subtitle-color);
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 23.4px;
+  background-color: var(--accent-color);
+}
+
+.header {
+  display: grid;
+  grid-template-rows: 1fr min-content 1fr;
+  align-items: center;
+  block-size: 100vh;
+  min-block-size: 768px;
+  padding: 20px;
+}
+
+.header__rec {
+  position: absolute;
+  top: 20px;
+  right: 29px;
+  display: var(--rec-display);
+  align-items: center;
+  gap: 10px;
+  color: var(--accent-color);
+  font-size: 18px;
+  line-height: 25px;
+  text-transform: uppercase;
+}
+
+.header__rec::after {
+  content: '';
+  display: inline-block;
+  inline-size: 9px;
+  block-size: 9px;
+  border-radius: 50%;
+  background-color: var(--accent-color);
+  box-shadow: 0 0 4px 2px var(--accent-color);
+}
+
+.header__theme-menu {
+  justify-self: center;
+  align-self: start;
+}
+
+.header__theme-menu-list {
+  display: flex;
+  gap: 10px;
+}
+
+.header__theme-menu-button {
+  border: 1px solid transparent;
+  padding: 1.5px 13px;
+  color: var(--decor-color);
+  font-size: 18px;
+  line-height: 18px;
+  text-transform: lowercase;
+  background-color: transparent;
+  cursor: pointer;
+}
+
+.header__theme-menu-button:hover {
+  border-color: var(--button-hover-border);
+}
+
+.header__theme-menu-button:focus {
+  outline: none;
+}
+
+.header__theme-menu-button:focus-visible {
+  border-bottom-color: var(--decor-color);
+}
+
+.header__theme-menu-button_active {
+  border-color: var(--decor-color);
+  pointer-events: none;
+}
+
+.header__title {
+  margin-inline-start: -20px;
+  color: var(--title-color);
+  font-weight: 700;
+  font-size: clamp(7.25rem, 0.5625rem + 14.4531vw, 9.8125rem);
+  line-height: 83%;
+  text-shadow: 4px 4px 0 var(--title-shadow);
+}
+
+.header__text {
+  justify-self: end;
+  inline-size: 50%;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 80px;
+  padding: 60px 20px;
+}
+
+.section {
+  display: grid;
+  gap: 20px;
+}
+
+.section-why,
+.section-how {
+  grid-template-columns: clamp(236px, 31.5%, 315px) 1fr;
+}
+
+.section__title {
+  color: var(--section-title-color);
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 23.4px;
+}
+
+.section__content {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.section__list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.section-what .section__title {
+  max-inline-size: clamp(236px, 31.5%, 315px);
+}
+
+.section-what .section__list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.card__title_regular {
+  font-weight: 400;
+}
+
+.card__link {
+  text-decoration: none;
+  text-shadow: 2px 2px 0 var(--accent-color);
+}
+
+.card__link:hover {
+  border-bottom: 1px solid currentColor;
+}
+
+.card__link:focus {
+  outline: none;
+}
+
+.card__link:focus-visible {
+  outline: 1px solid currentColor;
+}
+
+.gallery__list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.gallery__item_sunset,
+.gallery__item_street {
+  grid-column: span 2;
+}
+
+.gallery__item_ice-cream,
+.gallery__item_tape {
+  grid-row: span 2;
+}
+
+.gallery__image {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.footer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  block-size: 100vh;
+  min-block-size: 768px;
+  padding: 20px;
+}
+
+.footer__title {
+  color: var(--title-color);
+  font-weight: 700;
+  font-size: clamp(7.25rem, 0.5625rem + 14.4531vw, 9.8125rem);
+  line-height: 82.5%;
+  text-shadow: 2px 2px 0 var(--title-shadow);
+}
+
+@media (width < 1024px) {
+  .header {
+    min-block-size: 1024px;
+  }
+
+  .header__theme-menu {
+    justify-self: end;
+    align-self: center;
+  }
+
+  .header__theme-menu-list {
+    flex-direction: column;
+  }
+
+  .section-what .section__list {
+    grid-template-columns: 1fr;
+  }
+
+  .footer {
+    min-block-size: 1024px;
+  }
+}
+
+@media (width < 768px) {
+  .decorated-zone::before {
+    top: 10px;
+    right: 10px;
+  }
+
+  .decorated-zone::after {
+    bottom: 10px;
+    left: 10px;
+  }
+
+  .header {
+    min-block-size: 668px;
+    padding: 10px;
+  }
+
+  .header__rec {
+    top: 10px;
+    right: 19px;
+  }
+
+  .header__title {
+    margin-inline-start: 0;
+  }
+
+  .header__text {
+    inline-size: 100%;
+  }
+
+  .content {
+    gap: 50px;
+    padding: 40px 10px;
+  }
+
+  .section-why,
+  .section-how {
+    grid-template-columns: 1fr;
+  }
+
+  .section-what .section__title {
+    max-inline-size: 100%;
+  }
+
+  .section-gallery {
+    gap: 10px;
+  }
+
+  .gallery__list {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .gallery__item_sunset,
+  .gallery__item_street,
+  .gallery__item_ice-cream,
+  .gallery__item_tape {
+    grid-column: auto;
+    grid-row: auto;
+  }
+
+  .footer {
+    min-block-size: 668px;
+    padding: 10px;
+  }
 }
